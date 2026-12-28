@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Complaint Desk | Nagarjuna College of Engineering and Technology</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+:root{--deep:#0e3b2c;--green:#1b7a4f;--mint:#e6f3ec;--bg:#f5f9f7;--ink:#172b22;--mute:#5d7268;--line:#d8e6de;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.55 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,sans-serif;line-height:1.15}
+h1{font-size:2rem;margin-bottom:6px}
+h2{font-size:1.25rem;margin-bottom:14px}
+a{color:var(--green);text-decoration:none}
+p.sub{color:var(--mute);margin-bottom:22px}
+:focus-visible{outline:3px solid #e2a62b;outline-offset:2px}
+
+.btn{display:inline-block;border:2px solid var(--green);background:var(--green);color:#fff;padding:10px 20px;border-radius:8px;font:700 .95rem Figtree,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--deep);transform:translateY(-1px)}
+.btn.alt{background:transparent;color:var(--green)}
+.btn.alt:hover{background:var(--mint)}
+
+/* Landing */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 6vw;background:#fff;border-bottom:1px solid var(--line)}
+.brand{font:800 1.1rem "Bricolage Grotesque",sans-serif;color:var(--deep)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;padding:70px 6vw;background:var(--deep);color:#fff}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:18px}
+.hero p{color:#cfe5da;max-width:52ch;margin-bottom:28px}
+.hero .btn{background:#fff;border-color:#fff;color:var(--deep);margin:0 10px 10px 0}
+.hero .btn.alt{background:transparent;color:#fff}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:56px 6vw}
+.features div{border-top:3px solid var(--green);padding-top:14px}
+
+/* Login and register */
+.auth{max-width:440px;margin:40px auto;padding:0 16px}
+.demo{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+
+/* App layout */
+.layout{display:flex;min-height:100vh}
+aside{width:240px;background:var(--deep);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;flex-shrink:0}
+aside .brand{color:#fff;display:block;margin:0 10px 24px}
+aside a{display:block;color:#cfe5da;padding:11px 12px;border-radius:8px;margin-bottom:4px}
+aside a:hover,aside a.on{background:var(--green);color:#fff}
+main{flex:1;padding:32px;min-width:0;animation:in .3s ease}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.menu{display:none}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;padding:16px}
+.stat b{display:block;font:800 2rem "Bricolage Grotesque",sans-serif}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:500}
+tbody tr:hover{background:var(--mint)}
+.badge{padding:4px 10px;border-radius:20px;font-size:.82rem;font-weight:700;white-space:nowrap;background:#fff1cf;color:#7a5200}
+.badge.InProgress{background:#dcecfb;color:#14558f}
+.badge.Resolved{background:#d5f1df;color:#11653a}
+.badge.Rejected{background:#fbe0de;color:#9b2c24}
+
+label{display:block;font-weight:700;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid var(--line);border-radius:8px;font:400 1rem Figtree,sans-serif;background:#fff;color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo{display:block;max-width:100%;max-height:320px;border-radius:10px;margin:10px 0}
+
+/* Status track */
+.track{display:flex;margin:18px 0;list-style:none}
+.track li{flex:1;border-top:6px solid var(--line);padding-top:8px;color:var(--mute);font-weight:500}
+.track li.done{border-color:var(--green);color:var(--ink)}
+.history li{margin:0 0 8px 18px}
+
+#toast{position:fixed;right:16px;bottom:16px;max-width:90vw;background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+#toast.show{opacity:1}
+
+@media(max-width:850px){
+  .hero,.features,.row{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .layout{display:block}
+  aside{width:100%;height:auto;z-index:5;padding:12px}
+  aside .brand{margin:6px 0;display:inline-block}
+  aside nav{display:none}
+  aside nav.open{display:block}
+  .menu{display:block;float:right;background:none;border:1px solid #cfe5da;color:#fff;border-radius:6px;padding:5px 12px}
+  main{padding:20px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+  <p id="problem" role="alert" hidden style="background:#fbe0de;color:#7d1f18;padding:14px 6vw"></p>
+
+  <!-- This landing page is plain HTML, so it shows even if JavaScript fails -->
+  <div id="app">
+    <header class="top"><span class="brand">NCET Complaint Desk</span><div><a class="btn alt" href="#login">Log in</a> <a class="btn" href="#register">Register</a></div></header>
+    <section class="hero">
+      <div><h1>Report a campus problem and see it through.</h1>
+      <p>The complaint desk for Nagarjuna College of Engineering and Technology. Raise an issue, attach a photo and follow its progress until it is fixed.</p>
+      <a class="btn" href="#register">Create an account</a> <a class="btn alt" href="#login">Try a demo login</a></div>
+    </section>
+    <section class="features">
+      <div><h2>Students</h2><p>Submit complaints with photos and track them.</p></div>
+      <div><h2>Faculty</h2><p>Report classroom and lab issues.</p></div>
+      <div><h2>Administrators</h2><p>Assign departments and update status.</p></div>
+    </section>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript><p>JavaScript is turned off. Turn it on to log in.</p></noscript>
+  <script>
+    function showProblem(message) {
+      var box = document.getElementById('problem');
+      box.textContent = message;
+      box.hidden = false;
+    }
+    window.addEventListener('error', function (e) {
+      if (e.message) showProblem('JavaScript error: ' + e.message + ' (line ' + e.lineno + ')');
+    });
+  </script>
+  <script>
+// DEMO ONLY: localStorage is not secure or permanent. Never enter real passwords.
+const COLLEGE = 'Nagarjuna College of Engineering and Technology';
+const STATUSES = ['Pending', 'In Progress', 'Resolved', 'Rejected'];
+const CATEGORIES = ['Classroom', 'Laboratory', 'Hostel', 'Library', 'Transport', 'Canteen', 'Cleanliness', 'Electrical', 'Water', 'Wi-Fi', 'Other'];
+const DEPTS = ['Not assigned', 'Maintenance', 'Electrical', 'IT Services', 'Housekeeping', 'Hostel Office', 'Transport Office', 'Library', 'Administration'];
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const today = () => new Date().toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
+
+/* ---------- Sample data ---------- */
+// Use saved data only if it has the expected shape
+const loadList = (k, ok, d) => { const v = load(k, null); return Array.isArray(v) && v.every(x => x && ok(x)) ? v : d; };
+let users = loadList('scms_users', u => u.email && u.role, [
+  {name:'Asha (Student)', email:'student@demo.com', password:'demo123', role:'student', dept:'CSE', phone:''},
+  {name:'Prof. Ravi', email:'faculty@demo.com', password:'demo123', role:'faculty', dept:'ECE', phone:''},
+  {name:'Administrator', email:'admin@demo.com', password:'demo123', role:'admin', dept:'Administration', phone:''}
+]);
+const sample = (id, by, title, category, location, status, dept, remarks) =>
+  ({id, by, title, category, location, status, dept, remarks, description:title + '. Please look into this.', photo:'', date:today(), history:[status + ' on ' + today()], feedback:null});
+let complaints = loadList('scms_complaints', c => c.id && c.status && Array.isArray(c.history), [
+  sample('CMP-1001', 'student@demo.com', 'Projector not working', 'Classroom', 'Block A, Room 204', 'Pending', 'Not assigned', ''),
+  sample('CMP-1002', 'student@demo.com', 'Water cooler leaking', 'Water', 'Library ground floor', 'Resolved', 'Maintenance', 'Pipe replaced.'),
+  sample('CMP-1003', 'faculty@demo.com', 'Slow Wi-Fi in lab', 'Wi-Fi', 'ECE Lab 2', 'In Progress', 'IT Services', 'Technician assigned.')
+]);
+let me = users.find(u => u.email === load('scms_session', null));
+
+function save() {
+  try {
+    localStorage.setItem('scms_users', JSON.stringify(users));
+    localStorage.setItem('scms_complaints', JSON.stringify(complaints));
+    localStorage.setItem('scms_session', JSON.stringify(me ? me.email : null));
+    return true;
+  } catch { toast('Could not save. Browser storage is full or blocked.'); return false; }
+}
+let timer;
+function toast(msg) {
+  $('#toast').textContent = msg;
+  $('#toast').classList.add('show');
+  clearTimeout(timer);
+  timer = setTimeout(() => $('#toast').classList.remove('show'), 3000);
+}
+const go = page => { if (location.hash === '#' + page) render(); else location.hash = page; };
+
+/* ---------- Building blocks ---------- */
+const input = (label, name, type = 'text', value = '', extra = 'required') =>
+  `<label>${label}<input name="${name}" type="${type}" value="${esc(value)}" ${extra}></label>`;
+const select = (label, name, list, chosen) =>
+  `<label>${label}<select name="${name}">${list.map(o => `<option ${o === chosen ? 'selected' : ''}>${o}</option>`).join('')}</select></label>`;
+const badge = s => `<span class="badge ${s.replace(' ', '')}">${s}</span>`;
+const nameOf = email => (users.find(u => u.email === email) || {}).name || email;
+const mine = () => complaints.filter(c => c.by === me.email);
+const heading = (title, sub) => `<h1>${title}</h1><p class="sub">${sub}</p>`;
+
+function table(list, admin) {
+  if (!list.length) return `<p>No complaints found. ${admin ? 'Try a different search or filter.' : '<a href="#submit">Submit a complaint</a>'}</p>`;
+  return `<div class="scroll"><table><thead><tr><th>ID</th><th>Title</th>${admin ? '<th>Raised by</th>' : ''}<th>Category</th><th>Date</th><th>Status</th><th></th></tr></thead><tbody>${list.map(c =>
+    `<tr><td>${c.id}</td><td>${esc(c.title)}</td>${admin ? `<td>${esc(nameOf(c.by))}</td>` : ''}<td>${esc(c.category)}</td><td>${c.date}</td><td>${badge(c.status)}</td><td><a href="#detail/${c.id}">View</a></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- Pages ---------- */
+const landing = () => `
+<header class="top"><span class="brand">NCET Complaint Desk</span><div><a class="btn alt" href="#login">Log in</a> <a class="btn" href="#register">Register</a></div></header>
+<section class="hero">
+  <div><h1>Report a campus problem and see it through.</h1><p>The complaint desk for ${COLLEGE}. Raise an issue, attach a photo and follow its progress until it is fixed.</p>
+  <a class="btn" href="#register">Create an account</a><a class="btn alt" href="#login">Try a demo login</a></div>
+  <div class="card" style="color:var(--ink)"><h2>Projector not working</h2><p>Block A, Room 204</p>${track('In Progress')}<p>A sample of how you follow a complaint.</p></div>
+</section>
+<section class="features">
+  <div><h2>Students</h2><p>Submit complaints with photos, read admin remarks and rate the solution.</p></div>
+  <div><h2>Faculty</h2><p>Report classroom and lab issues and keep a full history.</p></div>
+  <div><h2>Administrators</h2><p>Search, assign departments, update status and review feedback.</p></div>
+</section>`;
+
+function track(status) {
+  const steps = status === 'Rejected' ? ['Pending', 'Rejected'] : ['Pending', 'In Progress', 'Resolved'];
+  return `<ol class="track">${steps.map((s, i) => `<li class="${i <= steps.indexOf(status) ? 'done' : ''}">${s}</li>`).join('')}</ol>`;
+}
+
+const auth = isReg => `<div class="auth"><p><a href="#home">Back to home</a></p><div class="card">
+<h1>${isReg ? 'Create account' : 'Log in'}</h1><p class="sub">Demo only. Do not use a real password.</p>
+<form id="${isReg ? 'registerForm' : 'loginForm'}">
+${isReg ? input('Full name', 'name') + select('I am a', 'role', ['student', 'faculty']) + input('Department', 'dept') : ''}
+${input('Email', 'email', 'email')}${input('Password', 'password', 'password', '', 'required minlength="6"')}
+<button class="btn">${isReg ? 'Create account' : 'Log in'}</button></form>
+${isReg ? '<p>Have an account? <a href="#login">Log in</a></p>' : `<div class="demo">${['student', 'faculty', 'admin'].map(r => `<button class="btn alt" data-demo="${r}">Demo ${r}</button>`).join('')}</div><p>New here? <a href="#register">Register</a></p>`}
+</div></div>`;
+
+function dashboard() {
+  const admin = me.role === 'admin';
+  const list = admin ? complaints : mine();
+  const stats = [['Total', list.length], ...STATUSES.slice(0, 3).map(s => [s, list.filter(c => c.status === s).length])];
+  const title = {student:'Student dashboard', faculty:'Faculty dashboard', admin:'Admin dashboard'}[me.role];
+  return heading(title, `Welcome, ${esc(me.name)}`) +
+    `<div class="stats">${stats.map(([k, v]) => `<div class="stat"><b>${v}</b>${k}</div>`).join('')}</div>
+    <div class="card"><h2>Recent complaints</h2>${table(list.slice(-5).reverse(), admin)}</div>
+    <a class="btn" href="#${admin ? 'manage' : 'submit'}">${admin ? 'Manage complaints' : 'Submit a complaint'}</a>`;
+}
+
+const submitPage = () => heading('Submit complaint', 'Describe the problem and where it is.') + `
+<form id="complaintForm" class="card">
+${input('Title', 'title', 'text', '', 'required maxlength="90"')}
+<div class="row">${select('Category', 'category', CATEGORIES)}${input('Location', 'location')}</div>
+<label>Description<textarea name="description" rows="5" required maxlength="1000"></textarea></label>
+<label>Photograph (optional)<input type="file" id="photo" accept="image/*"></label>
+<img id="preview" class="photo" alt="Photo preview" hidden>
+<button class="btn">Submit complaint</button></form>`;
+
+const myPage = () => heading('My complaints', 'Your complaint history and current status.') +
+  `<div class="card">${table(mine().reverse())}</div>`;
+
+function detail(id) {
+  const c = complaints.find(x => x.id === id);
+  const admin = me.role === 'admin';
+  if (!c || (!admin && c.by !== me.email)) return heading('Complaint not found', `<a href="#dashboard">Go to dashboard</a>`);
+  return heading(esc(c.title), `${c.id}, raised by ${esc(nameOf(c.by))} on ${c.date}`) + `
+  <div class="card">${badge(c.status)}${track(c.status)}
+    <p><b>Category:</b> ${esc(c.category)}<br><b>Location:</b> ${esc(c.location)}<br><b>Department:</b> ${c.dept}</p>
+    <p>${esc(c.description)}</p>
+    ${c.photo ? `<img class="photo" src="${c.photo}" alt="Complaint photo">` : '<p class="sub">No photo attached.</p>'}
+    <p><b>Admin remarks:</b> ${esc(c.remarks) || 'None yet'}</p>
+    <h2>History</h2><ul class="history">${c.history.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+  </div>
+  ${admin ? `<form id="updateForm" class="card" data-id="${c.id}"><h2>Update complaint</h2>
+    <div class="row">${select('Status', 'status', STATUSES, c.status)}${select('Department', 'dept', DEPTS, c.dept)}</div>
+    <label>Remarks<textarea name="remarks" rows="3">${esc(c.remarks)}</textarea></label><button class="btn">Save changes</button></form>`
+  : c.status === 'Resolved' && !c.feedback ? `<a class="btn" href="#feedback">Give feedback</a>` : ''}`;
+}
+
+const manage = () => heading('Manage complaints', 'Search, filter and open any complaint.') + `
+<div class="card"><div class="row">
+<label>Search<input id="search" placeholder="ID, title, location or name"></label>
+${select('Status', 'filter', ['All', ...STATUSES])}</div>
+${select('Category', 'cat', ['All', ...CATEGORIES])}
+<div id="results">${table([...complaints].reverse(), true)}</div></div>`;
+
+function feedbackPage() {
+  const admin = me.role === 'admin';
+  const done = (admin ? complaints : mine()).filter(c => c.feedback);
+  const open = admin ? [] : mine().filter(c => c.status === 'Resolved' && !c.feedback);
+  return heading('Feedback', admin ? 'What users said about resolved complaints.' : 'Rate how your resolved complaints were handled.') +
+    open.map(c => `<form class="card feedbackForm" data-id="${c.id}"><h2>${c.id}: ${esc(c.title)}</h2>
+      ${select('Rating (5 is best)', 'rating', ['5', '4', '3', '2', '1'])}<label>Comment<textarea name="comment" required></textarea></label><button class="btn">Send feedback</button></form>`).join('') +
+    done.map(c => `<div class="card"><h2>${c.id}: ${esc(c.title)}</h2><p>${'★'.repeat(c.feedback.rating)}${'☆'.repeat(5 - c.feedback.rating)} from ${esc(nameOf(c.by))}</p><p>${esc(c.feedback.comment)}</p></div>`).join('') +
+    (!open.length && !done.length ? '<div class="card">No feedback yet. It appears after a complaint is resolved.</div>' : '');
+}
+
+const profile = () => heading('Profile', `${esc(me.email)}, ${me.role}`) + `
+<form id="profileForm" class="card">${input('Full name', 'name', 'text', me.name)}${input('Department', 'dept', 'text', me.dept)}
+${input('Phone', 'phone', 'tel', me.phone, '')}<button class="btn">Save profile</button></form>
+<button class="btn alt" data-reset>Reset demo data</button>`;
+
+/* ---------- Router ---------- */
+let photoData = '', photoBusy = false;
+function render() {
+  const [page, id] = (location.hash.slice(1) || 'home').split('/');
+  const app = $('#app');
+  photoData = ''; photoBusy = false;
+  window.scrollTo(0, 0);
+  if (page === 'home') return app.innerHTML = landing();
+  if (page === 'login' || page === 'register') return me ? go('dashboard') : app.innerHTML = auth(page === 'register');
+  if (!me) return go('login');
+
+  const admin = me.role === 'admin';
+  const links = admin
+    ? [['dashboard', 'Dashboard'], ['manage', 'Manage complaints'], ['feedback', 'Feedback'], ['profile', 'Profile']]
+    : [['dashboard', 'Dashboard'], ['submit', 'Submit complaint'], ['my', 'My complaints'], ['feedback', 'Feedback'], ['profile', 'Profile']];
+  const pages = {dashboard, feedback:feedbackPage, profile, detail:() => detail(id), ...(admin ? {manage} : {submit:submitPage, my:myPage})};
+  if (!pages[page]) return go('dashboard');
+  app.innerHTML = `<div class="layout"><aside><button class="menu" data-menu>Menu</button><span class="brand">NCET Complaint Desk</span>
+    <nav>${links.map(([p, t]) => `<a href="#${p}" class="${p === page ? 'on' : ''}">${t}</a>`).join('')}<a href="#home" data-logout>Log out</a></nav></aside>
+    <main>${pages[page]()}</main></div>`;
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-demo],[data-menu],[data-logout],[data-reset]');
+  if (!t) return;
+  if (t.dataset.demo) {
+    me = users.find(u => u.email === t.dataset.demo + '@demo.com');
+    save(); go('dashboard');
+  } else if ('menu' in t.dataset) $('aside nav').classList.toggle('open');
+  else if ('logout' in t.dataset) { me = undefined; save(); }
+  else {
+    // two clicks to confirm
+    if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Click again to erase all data'; return; }
+    ['scms_users', 'scms_complaints', 'scms_session'].forEach(k => localStorage.removeItem(k));
+    location.hash = ''; location.reload();
+  }
+});
+
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f));
+  for (const k in d) if (k !== 'password') d[k] = d[k].trim();
+
+  if (f.id === 'loginForm') {
+    const u = users.find(u => u.email === d.email.toLowerCase() && u.password === d.password);
+    if (!u) return toast('Email or password is incorrect.');
+    me = u; save(); go('dashboard');
+  } else if (f.id === 'registerForm') {
+    d.email = d.email.toLowerCase();
+    if (users.some(u => u.email === d.email)) return toast('That email is already registered. Log in instead.');
+    me = {...d, phone:''}; users.push(me);
+    if (save()) { go('dashboard'); toast('Account created'); }
+  } else if (f.id === 'complaintForm') {
+    if (photoBusy) return toast('Photo is still loading. Try again in a moment.');
+    const id = 'CMP-' + (Math.max(1000, ...complaints.map(c => +c.id.slice(4))) + 1);
+    complaints.push({...d, id, by:me.email, photo:photoData, status:'Pending', dept:'Not assigned', remarks:'', date:today(), history:['Submitted on ' + today()], feedback:null});
+    if (!save()) return complaints.pop();
+    go('detail/' + id); toast('Complaint submitted');
+  } else if (f.id === 'updateForm') {
+    const c = complaints.find(c => c.id === f.dataset.id);
+    if (c.status !== d.status) c.history.push(d.status + ' on ' + today());
+    Object.assign(c, d);
+    if (save()) { render(); toast('Changes saved'); }
+  } else if (f.classList.contains('feedbackForm')) {
+    complaints.find(c => c.id === f.dataset.id).feedback = {rating:+d.rating, comment:d.comment};
+    if (save()) { render(); toast('Feedback sent'); }
+  } else if (f.id === 'profileForm') {
+    Object.assign(me, d);
+    if (save()) { render(); toast('Profile saved'); }
+  }
+});
+
+// Admin search and filters
+document.addEventListener('input', e => {
+  if (!e.target.matches('#search,[name=filter],[name=cat]')) return;
+  const q = $('#search').value.toLowerCase(), s = $('[name=filter]').value, cat = $('[name=cat]').value;
+  $('#results').innerHTML = table(complaints.filter(c =>
+    (s === 'All' || c.status === s) && (cat === 'All' || c.category === cat) &&
+    [c.id, c.title, c.location, nameOf(c.by)].join(' ').toLowerCase().includes(q)).reverse(), true);
+});
+
+// Photo preview, shrunk so it fits in localStorage
+document.addEventListener('change', e => {
+  if (e.target.id !== 'photo') return;
+  const file = e.target.files[0], preview = $('#preview');
+  photoData = ''; preview.hidden = true; photoBusy = false;
+  if (!file) return;
+  const img = new Image(), url = URL.createObjectURL(file);
+  photoBusy = true;
+  img.onload = () => {
+    const scale = Math.min(1, 800 / Math.max(img.width, img.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = img.width * scale; canvas.height = img.height * scale;
+    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+    photoData = canvas.toDataURL('image/jpeg', 0.7);
+    preview.src = photoData; preview.hidden = false; photoBusy = false;
+    URL.revokeObjectURL(url);
+  };
+  img.onerror = () => { photoBusy = false; e.target.value = ''; toast('This image could not be read. Choose a JPG or PNG.'); };
+  img.src = url;
+});
+
+function safeRender() {
+  try { render(); }
+  catch (err) { showProblem('The page could not be drawn: ' + err.message); }
+}
+window.addEventListener('hashchange', safeRender);
+safeRender();
+  </script>
+</body>
+</html>
