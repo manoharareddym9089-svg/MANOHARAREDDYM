@@ -122,13 +122,16 @@ input,select,textarea{display:block;width:100%;margin-top:5px;padding:11px;borde
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://jzepmqvggajppajevjcj.supabase.co";
+const SUPABASE_URL = "https://supabase.com/dashboard/project/jzepmqvggajppajevjcj";
 const SUPABASE_ANON_KEY = "sb_publishable_lYDrsRKp4oziGoDskOwDZg_QLTpKtgT";
 
 const db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_ANON_KEY
 );
+
+console.log("Supabase client initialized");
+</script>
 
 console.log("Supabase connected!");
 </script>
